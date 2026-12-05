@@ -1,0 +1,28 @@
+{
+  "entity": {
+    "binary_sensor": {
+      "cable_link": { "default": "mdi:coaxial-cable" }
+    },
+    "sensor": {
+      "docsis_status": { "default": "mdi:router-network" },
+      "snr_min": { "default": "mdi:signal" },
+      "ds_power_min": { "default": "mdi:download-network" },
+      "ds_power_max": { "default": "mdi:download-network" },
+      "us_power_min": { "default": "mdi:upload-network" },
+      "us_power_max": { "default": "mdi:upload-network" },
+      "ds_locked": { "default": "mdi:lock-check" },
+      "us_locked": { "default": "mdi:lock-check" },
+      "uncorrectable_total": { "default": "mdi:alert-circle-outline" },
+      "corrected": { "default": "mdi:check-circle-outline" },
+      "download_total": { "default": "mdi:download" },
+      "upload_total": { "default": "mdi:upload" },
+      "online_since": { "default": "mdi:timer-outline" },
+      "last_reboot_cause": { "default": "mdi:restart" },
+      "reboot_count": { "default": "mdi:counter" },
+      "software_version": { "default": "mdi:chip" },
+      "memory_used": { "default": "mdi:memory" },
+      "failures_24h": { "default": "mdi:sync-alert" },
+      "last_failure": { "default": "mdi:sync-alert" }
+    }
+  }
+}

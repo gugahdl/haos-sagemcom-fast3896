@@ -1,0 +1,113 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Sagemcom F@st 3896",
+        "description": "Use the user name and password of the modem's web page (usually printed on the label). Several wrong passwords in a row can lock the login for a while.",
+        "data": {
+          "host": "Host",
+          "username": "User name",
+          "password": "Password"
+        },
+        "data_description": {
+          "host": "Address of the modem. In bridge mode it is usually 192.168.100.1."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Modem login rejected",
+        "description": "The modem at {host} rejected the saved credentials. Enter them again.",
+        "data": {
+          "username": "User name",
+          "password": "Password"
+        }
+      },
+      "reconfigure": {
+        "title": "Reconfigure the modem",
+        "data": {
+          "host": "Host",
+          "username": "User name",
+          "password": "Password"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not reach the modem. Check the address.",
+      "invalid_auth": "The modem rejected the user name or password.",
+      "unknown": "Unexpected reply from the modem. See the log for details."
+    },
+    "abort": {
+      "already_configured": "This modem is already configured.",
+      "reauth_successful": "Credentials updated.",
+      "reconfigure_successful": "Modem reconfigured.",
+      "wrong_device": "That address belongs to a different modem."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Options",
+        "data": {
+          "scan_interval": "Polling interval",
+          "read_event_log": "Read the event log"
+        },
+        "data_description": {
+          "scan_interval": "Seconds between reads. Each read logs in and out of the modem.",
+          "read_event_log": "Counts cable failures (T3/T4 timeouts, loss of sync, MDD timeout, CM-STATUS) from the modem's event log."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "cable_link": { "name": "Cable link" }
+    },
+    "sensor": {
+      "docsis_status": {
+        "name": "DOCSIS status",
+        "state_attributes": { "boot_state": { "name": "Boot state" } }
+      },
+      "snr_min": {
+        "name": "Lowest downstream SNR",
+        "state_attributes": {
+          "downstream": { "name": "Downstream channels" },
+          "upstream": { "name": "Upstream channels" }
+        }
+      },
+      "ds_power_min": { "name": "Lowest downstream power" },
+      "ds_power_max": { "name": "Highest downstream power" },
+      "us_power_min": { "name": "Lowest upstream power" },
+      "us_power_max": { "name": "Highest upstream power" },
+      "ds_locked": {
+        "name": "Downstream channels locked",
+        "state_attributes": { "total": { "name": "Total" } }
+      },
+      "us_locked": {
+        "name": "Upstream channels locked",
+        "state_attributes": { "total": { "name": "Total" } }
+      },
+      "uncorrectable_total": {
+        "name": "Uncorrectable codewords",
+        "state_attributes": { "since_last_reboot": { "name": "Since the last reboot" } }
+      },
+      "corrected": { "name": "Corrected codewords" },
+      "download_total": { "name": "Download total" },
+      "upload_total": { "name": "Upload total" },
+      "online_since": { "name": "Online since" },
+      "last_reboot_cause": {
+        "name": "Last reboot cause",
+        "state_attributes": { "source": { "name": "Source" } }
+      },
+      "reboot_count": { "name": "Reboot count" },
+      "software_version": { "name": "Firmware" },
+      "memory_used": { "name": "Memory used" },
+      "failures_24h": { "name": "Cable failures (24 h)" },
+      "last_failure": {
+        "name": "Last cable failure",
+        "state_attributes": {
+          "event": { "name": "Event" },
+          "log": { "name": "Recent log lines" }
+        }
+      }
+    }
+  }
+}
