@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Never commit real modem data
+secrets.yaml
+*dump*.json
+*_log.txt
+*.log
+.storage/

@@ -1,0 +1,113 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Sagemcom F@st 3896",
+        "description": "Use o usuário e a senha da página do modem (normalmente na etiqueta). Várias senhas erradas seguidas podem bloquear o login por um tempo.",
+        "data": {
+          "host": "Endereço",
+          "username": "Usuário",
+          "password": "Senha"
+        },
+        "data_description": {
+          "host": "Endereço do modem. Em modo bridge costuma ser 192.168.100.1."
+        }
+      },
+      "reauth_confirm": {
+        "title": "O modem recusou o login",
+        "description": "O modem em {host} recusou o usuário ou a senha salvos. Digite de novo.",
+        "data": {
+          "username": "Usuário",
+          "password": "Senha"
+        }
+      },
+      "reconfigure": {
+        "title": "Reconfigurar o modem",
+        "data": {
+          "host": "Endereço",
+          "username": "Usuário",
+          "password": "Senha"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Não consegui falar com o modem. Confira o endereço.",
+      "invalid_auth": "O modem recusou o usuário ou a senha.",
+      "unknown": "Resposta inesperada do modem. Veja o log para detalhes."
+    },
+    "abort": {
+      "already_configured": "Este modem já está configurado.",
+      "reauth_successful": "Credenciais atualizadas.",
+      "reconfigure_successful": "Modem reconfigurado.",
+      "wrong_device": "Esse endereço é de outro modem."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Opções",
+        "data": {
+          "scan_interval": "Intervalo de leitura",
+          "read_event_log": "Ler o log de eventos"
+        },
+        "data_description": {
+          "scan_interval": "Segundos entre leituras. Cada leitura entra e sai do modem.",
+          "read_event_log": "Conta as falhas do cabo (T3/T4 timeout, perda de sincronia, MDD timeout, CM-STATUS) pelo log de eventos do modem."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "cable_link": { "name": "Link do cabo" }
+    },
+    "sensor": {
+      "docsis_status": {
+        "name": "Status DOCSIS",
+        "state_attributes": { "boot_state": { "name": "Estado de boot" } }
+      },
+      "snr_min": {
+        "name": "SNR mínimo de descida",
+        "state_attributes": {
+          "downstream": { "name": "Canais de descida" },
+          "upstream": { "name": "Canais de subida" }
+        }
+      },
+      "ds_power_min": { "name": "Potência de descida mínima" },
+      "ds_power_max": { "name": "Potência de descida máxima" },
+      "us_power_min": { "name": "Potência de subida mínima" },
+      "us_power_max": { "name": "Potência de subida máxima" },
+      "ds_locked": {
+        "name": "Canais de descida travados",
+        "state_attributes": { "total": { "name": "Total" } }
+      },
+      "us_locked": {
+        "name": "Canais de subida travados",
+        "state_attributes": { "total": { "name": "Total" } }
+      },
+      "uncorrectable_total": {
+        "name": "Erros sem correção",
+        "state_attributes": { "since_last_reboot": { "name": "Desde o último reinício" } }
+      },
+      "corrected": { "name": "Erros corrigidos" },
+      "download_total": { "name": "Download total" },
+      "upload_total": { "name": "Upload total" },
+      "online_since": { "name": "Ligado desde" },
+      "last_reboot_cause": {
+        "name": "Causa do último reinício",
+        "state_attributes": { "source": { "name": "Origem" } }
+      },
+      "reboot_count": { "name": "Número de reinícios" },
+      "software_version": { "name": "Firmware" },
+      "memory_used": { "name": "Memória usada" },
+      "failures_24h": { "name": "Falhas do cabo (24 h)" },
+      "last_failure": {
+        "name": "Última falha do cabo",
+        "state_attributes": {
+          "event": { "name": "Evento" },
+          "log": { "name": "Últimas linhas do log" }
+        }
+      }
+    }
+  }
+}
