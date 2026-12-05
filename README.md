@@ -1,7 +1,7 @@
 # Sagemcom F@st 3896 (Claro) para Home Assistant
 
 [![hacs_badge](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz/)
-[![Validate](https://github.com/gugahdl/ha-sagemcom-fast3896/actions/workflows/validate.yml/badge.svg)](https://github.com/gugahdl/ha-sagemcom-fast3896/actions/workflows/validate.yml)
+[![Validate](https://github.com/gugahdl/haos-sagemcom-fast3896/actions/workflows/validate.yml/badge.svg)](https://github.com/gugahdl/haos-sagemcom-fast3896/actions/workflows/validate.yml)
 
 **Português** · [English](#english)
 
@@ -50,7 +50,7 @@ Tudo roda na rede local. Sem nuvem e sem pacotes Python extras.
 ### HACS
 
 1. No HACS, abra o menu ⋮ → **Repositórios personalizados**.
-2. Adicione `https://github.com/gugahdl/ha-sagemcom-fast3896` com o tipo **Integração**.
+2. Adicione `https://github.com/gugahdl/haos-sagemcom-fast3896` com o tipo **Integração**.
 3. Instale **Sagemcom F@st 3896** e reinicie o Home Assistant.
 
 ### Manual
@@ -139,7 +139,7 @@ Everything runs locally. No cloud and no extra Python packages.
 ### HACS
 
 1. In HACS, open the menu ⋮ → **Custom repositories**.
-2. Add `https://github.com/gugahdl/ha-sagemcom-fast3896` with the type **Integration**.
+2. Add `https://github.com/gugahdl/haos-sagemcom-fast3896` with the type **Integration**.
 3. Install **Sagemcom F@st 3896** and restart Home Assistant.
 
 ### Manual
