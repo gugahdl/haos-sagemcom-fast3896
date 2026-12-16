@@ -1,9 +1,9 @@
+*Versão em português. English version below.*
+
 # Sagemcom F@st 3896 (Claro) para Home Assistant
 
 [![hacs_badge](https://img.shields.io/badge/HACS-Default-41BDF5.svg)](https://hacs.xyz/)
 [![Validate](https://github.com/gugahdl/haos-sagemcom-fast3896/actions/workflows/validate.yml/badge.svg)](https://github.com/gugahdl/haos-sagemcom-fast3896/actions/workflows/validate.yml)
-
-**Português** · [English](#english)
 
 Integração custom feita para o modem a cabo **Sagemcom F@st 3896** (DOCSIS 3.1) da
 **Claro**, e que funciona também com o modem em **modo bridge** (o modo em que ele só
@@ -48,7 +48,7 @@ Tudo roda na rede local. Sem nuvem e sem pacotes Python extras.
 ## Instalação
 
 **Antes de começar:** Home Assistant 2025.2 ou mais novo, e o modem acessível pela rede
-local (em modo bridge, o HA precisa alcançar `192.168.100.1`; veja a [Configuração](#configuração)).
+local (em modo bridge, o HA precisa alcançar `192.168.100.1`; veja **Configuração** abaixo).
 
 ### Pelo Marketplace (recomendado)
 
@@ -61,7 +61,7 @@ HACS já vem embutido no sistema com o nome **Marketplace**, sem nada para insta
    **Sagemcom F@st 3896**.
 2. Clique em **Baixar** e confirme a versão mais recente.
 3. Reinicie o Home Assistant (**Configurações → Sistema → ⏻ → Reiniciar**).
-4. Adicione a integração, como explicado em [Configuração](#configuração).
+4. Adicione a integração, como explicado em **Configuração**, logo abaixo.
 
 As próximas versões aparecem sozinhas em **Configurações → Atualizações**.
 
@@ -119,15 +119,38 @@ abra uma issue com o arquivo de **diagnóstico** (Configurações → Dispositiv
 serviços → a integração → ⋮ → Baixar diagnóstico). Ele não leva o endereço, o
 usuário, a senha nem o log de eventos.
 
+## Como funciona
+
+A página web do modem conversa com uma API JSON em `/cgi/json-req` (o "XMO" da
+Sagemcom). Cada pedido é assinado com hashes SHA-512 da senha e de um nonce recebido
+no login. A integração lê estes caminhos:
+
+* `Device/Docsis/CableModem/{Status,ServerBootState,Downstreams,Upstreams}`
+* `Device/DeviceInfo/{UpTime,RebootCount,SoftwareVersion,MemoryStatus}`
+* `Device/WatchDog/{LastRebootCause,LastRebootSource}`
+* `Device/Ethernet/Interfaces` (contadores de bytes)
+* o log de eventos, pelo RPC `getVendorLogDownloadURI`
+
+e chama o RPC `reboot` em `Device` para o botão de reiniciar.
+
+## Desenvolvimento
+
+```bash
+pip install -r requirements_test.txt
+pytest
+```
+
+`scripts/live_probe.py` lê um modem de verdade uma vez com o cliente da integração,
+pegando as credenciais de um arquivo de segredos, e mostra um resumo sem o número de
+série nem o endereço MAC.
+
 ## Licença
 
 MIT
 
 ---
 
-<a id="english"></a>
-
-# English
+# Sagemcom F@st 3896 (Claro) for Home Assistant
 
 A custom integration built for **Claro**'s **Sagemcom F@st 3896** DOCSIS 3.1 cable
 modem (Brazil), that also works with the modem in **bridge mode** (when it only hands
@@ -172,7 +195,7 @@ Everything runs locally. No cloud and no extra Python packages.
 ## Installation
 
 **Before you start:** Home Assistant 2025.2 or newer, and the modem reachable on your
-local network (in bridge mode, Home Assistant must reach `192.168.100.1`; see [Setup](#setup)).
+local network (in bridge mode, Home Assistant must reach `192.168.100.1`; see **Setup** below).
 
 ### From the Marketplace (recommended)
 
@@ -185,7 +208,7 @@ ships built in as the **Marketplace**, with nothing to install first.
    **Sagemcom F@st 3896**.
 2. Click **Download** and confirm the latest version.
 3. Restart Home Assistant (**Settings → System → ⏻ → Restart**).
-4. Add the integration as described in [Setup](#setup).
+4. Add the integration as described in **Setup**, right below.
 
 New versions then show up on their own under **Settings → Updates**.
 
