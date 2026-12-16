@@ -1,6 +1,6 @@
 # Sagemcom F@st 3896 (Claro) para Home Assistant
 
-[![hacs_badge](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz/)
+[![hacs_badge](https://img.shields.io/badge/HACS-Default-41BDF5.svg)](https://hacs.xyz/)
 [![Validate](https://github.com/gugahdl/haos-sagemcom-fast3896/actions/workflows/validate.yml/badge.svg)](https://github.com/gugahdl/haos-sagemcom-fast3896/actions/workflows/validate.yml)
 
 **Português** · [English](#english)
@@ -47,11 +47,23 @@ Tudo roda na rede local. Sem nuvem e sem pacotes Python extras.
 
 ## Instalação
 
-### HACS
+### Marketplace / HACS (recomendado)
 
-1. No HACS, abra o menu ⋮ → **Repositórios personalizados**.
+A integração está no catálogo padrão do HACS, que a partir do Home Assistant 2026.11
+vem embutido como **Marketplace**.
+
+1. Abra **Configurações → Marketplace** (ou o **HACS**, em versões anteriores).
+2. Procure por **Sagemcom F@st 3896** e instale.
+3. Reinicie o Home Assistant.
+
+<details>
+<summary>Sem acesso ao catálogo? Adicione como repositório personalizado</summary>
+
+1. No Marketplace/HACS, abra o menu ⋮ → **Repositórios personalizados**.
 2. Adicione `https://github.com/gugahdl/haos-sagemcom-fast3896` com o tipo **Integração**.
 3. Instale **Sagemcom F@st 3896** e reinicie o Home Assistant.
+
+</details>
 
 ### Manual
 
@@ -136,11 +148,23 @@ Everything runs locally. No cloud and no extra Python packages.
 
 ## Installation
 
-### HACS
+### Marketplace / HACS (recommended)
 
-1. In HACS, open the menu ⋮ → **Custom repositories**.
+The integration is in the HACS default catalog, which ships built into Home Assistant
+2026.11 and later as the **Marketplace**.
+
+1. Open **Settings → Marketplace** (or **HACS** on older versions).
+2. Search for **Sagemcom F@st 3896** and install it.
+3. Restart Home Assistant.
+
+<details>
+<summary>No catalog access? Add it as a custom repository</summary>
+
+1. In the Marketplace/HACS, open the menu ⋮ → **Custom repositories**.
 2. Add `https://github.com/gugahdl/haos-sagemcom-fast3896` with the type **Integration**.
 3. Install **Sagemcom F@st 3896** and restart Home Assistant.
+
+</details>
 
 ### Manual
 
