@@ -1,9 +1,9 @@
+*Versão em português. English version below.*
+
 # Sagemcom F@st 3896 (Claro) para Home Assistant
 
-[![hacs_badge](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz/)
+[![hacs_badge](https://img.shields.io/badge/HACS-Default-41BDF5.svg)](https://hacs.xyz/)
 [![Validate](https://github.com/gugahdl/haos-sagemcom-fast3896/actions/workflows/validate.yml/badge.svg)](https://github.com/gugahdl/haos-sagemcom-fast3896/actions/workflows/validate.yml)
-
-**Português** · [English](#english)
 
 Integração custom feita para o modem a cabo **Sagemcom F@st 3896** (DOCSIS 3.1) da
 **Claro**, e que funciona também com o modem em **modo bridge** (o modo em que ele só
@@ -47,18 +47,53 @@ Tudo roda na rede local. Sem nuvem e sem pacotes Python extras.
 
 ## Instalação
 
-### HACS
+**Antes de começar:** Home Assistant 2025.2 ou mais novo, e o modem acessível pela rede
+local (em modo bridge, o HA precisa alcançar `192.168.100.1`; veja **Configuração** abaixo).
 
-1. No HACS, abra o menu ⋮ → **Repositórios personalizados**.
-2. Adicione `https://github.com/gugahdl/haos-sagemcom-fast3896` com o tipo **Integração**.
-3. Instale **Sagemcom F@st 3896** e reinicie o Home Assistant.
+### Pelo Marketplace (recomendado)
+
+A integração está no catálogo oficial do HACS. Do Home Assistant 2026.11 em diante, o
+HACS já vem embutido no sistema com o nome **Marketplace**, sem nada para instalar antes.
+
+[![Abrir no Marketplace do seu Home Assistant](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=gugahdl&repository=haos-sagemcom-fast3896&category=integration)
+
+1. Clique no botão acima, ou abra **Configurações → Marketplace** e procure por
+   **Sagemcom F@st 3896**.
+2. Clique em **Baixar** e confirme a versão mais recente.
+3. Reinicie o Home Assistant (**Configurações → Sistema → ⏻ → Reiniciar**).
+4. Adicione a integração, como explicado em **Configuração**, logo abaixo.
+
+As próximas versões aparecem sozinhas em **Configurações → Atualizações**.
+
+<details>
+<summary>Usa o HACS antigo (Home Assistant anterior ao 2026.11)?</summary>
+
+O caminho é o mesmo: abra o **HACS**, procure por **Sagemcom F@st 3896**, baixe e
+reinicie. O botão acima também funciona.
+
+</details>
+
+<details>
+<summary>Não aparece na busca? Adicione como repositório personalizado</summary>
+
+1. No Marketplace (ou no HACS), abra o menu **⋮ → Repositórios personalizados**.
+2. Cole `https://github.com/gugahdl/haos-sagemcom-fast3896` e escolha o tipo **Integração**.
+3. Baixe **Sagemcom F@st 3896** e reinicie o Home Assistant.
+
+</details>
 
 ### Manual
 
-Copie `custom_components/sagemcom_fast3896` para a pasta `custom_components` da
-configuração do Home Assistant e reinicie.
+1. Baixe o código da [versão mais recente](https://github.com/gugahdl/haos-sagemcom-fast3896/releases/latest).
+2. Copie a pasta `custom_components/sagemcom_fast3896` para a pasta `custom_components`
+   da configuração do Home Assistant (crie a pasta se ela não existir).
+3. Reinicie o Home Assistant.
+
+Instalada assim, ela não recebe atualizações automáticas: repita os passos a cada versão.
 
 ## Configuração
+
+[![Adicionar a integração ao seu Home Assistant](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=sagemcom_fast3896)
 
 **Configurações → Dispositivos e serviços → Adicionar integração → Sagemcom F@st 3896**
 
@@ -84,15 +119,38 @@ abra uma issue com o arquivo de **diagnóstico** (Configurações → Dispositiv
 serviços → a integração → ⋮ → Baixar diagnóstico). Ele não leva o endereço, o
 usuário, a senha nem o log de eventos.
 
+## Como funciona
+
+A página web do modem conversa com uma API JSON em `/cgi/json-req` (o "XMO" da
+Sagemcom). Cada pedido é assinado com hashes SHA-512 da senha e de um nonce recebido
+no login. A integração lê estes caminhos:
+
+* `Device/Docsis/CableModem/{Status,ServerBootState,Downstreams,Upstreams}`
+* `Device/DeviceInfo/{UpTime,RebootCount,SoftwareVersion,MemoryStatus}`
+* `Device/WatchDog/{LastRebootCause,LastRebootSource}`
+* `Device/Ethernet/Interfaces` (contadores de bytes)
+* o log de eventos, pelo RPC `getVendorLogDownloadURI`
+
+e chama o RPC `reboot` em `Device` para o botão de reiniciar.
+
+## Desenvolvimento
+
+```bash
+pip install -r requirements_test.txt
+pytest
+```
+
+`scripts/live_probe.py` lê um modem de verdade uma vez com o cliente da integração,
+pegando as credenciais de um arquivo de segredos, e mostra um resumo sem o número de
+série nem o endereço MAC.
+
 ## Licença
 
 MIT
 
 ---
 
-<a id="english"></a>
-
-# English
+# Sagemcom F@st 3896 (Claro) for Home Assistant
 
 A custom integration built for **Claro**'s **Sagemcom F@st 3896** DOCSIS 3.1 cable
 modem (Brazil), that also works with the modem in **bridge mode** (when it only hands
@@ -136,18 +194,53 @@ Everything runs locally. No cloud and no extra Python packages.
 
 ## Installation
 
-### HACS
+**Before you start:** Home Assistant 2025.2 or newer, and the modem reachable on your
+local network (in bridge mode, Home Assistant must reach `192.168.100.1`; see **Setup** below).
 
-1. In HACS, open the menu ⋮ → **Custom repositories**.
-2. Add `https://github.com/gugahdl/haos-sagemcom-fast3896` with the type **Integration**.
-3. Install **Sagemcom F@st 3896** and restart Home Assistant.
+### From the Marketplace (recommended)
+
+The integration is in the official HACS catalog. From Home Assistant 2026.11 on, HACS
+ships built in as the **Marketplace**, with nothing to install first.
+
+[![Open in your Home Assistant Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=gugahdl&repository=haos-sagemcom-fast3896&category=integration)
+
+1. Click the button above, or open **Settings → Marketplace** and search for
+   **Sagemcom F@st 3896**.
+2. Click **Download** and confirm the latest version.
+3. Restart Home Assistant (**Settings → System → ⏻ → Restart**).
+4. Add the integration as described in **Setup**, right below.
+
+New versions then show up on their own under **Settings → Updates**.
+
+<details>
+<summary>On the old HACS (Home Assistant before 2026.11)?</summary>
+
+Same path: open **HACS**, search for **Sagemcom F@st 3896**, download and restart. The
+button above works too.
+
+</details>
+
+<details>
+<summary>Not in the search results? Add it as a custom repository</summary>
+
+1. In the Marketplace (or HACS), open the menu **⋮ → Custom repositories**.
+2. Paste `https://github.com/gugahdl/haos-sagemcom-fast3896` and pick the type **Integration**.
+3. Download **Sagemcom F@st 3896** and restart Home Assistant.
+
+</details>
 
 ### Manual
 
-Copy `custom_components/sagemcom_fast3896` into the `custom_components` folder of your
-Home Assistant configuration and restart.
+1. Download the code of the [latest release](https://github.com/gugahdl/haos-sagemcom-fast3896/releases/latest).
+2. Copy the `custom_components/sagemcom_fast3896` folder into the `custom_components`
+   folder of your Home Assistant configuration (create it if it does not exist).
+3. Restart Home Assistant.
+
+Installed this way it gets no automatic updates: repeat the steps for each version.
 
 ## Setup
+
+[![Add the integration to your Home Assistant](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=sagemcom_fast3896)
 
 **Settings → Devices & services → Add integration → Sagemcom F@st 3896**
 
